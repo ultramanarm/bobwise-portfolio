@@ -1,0 +1,540 @@
+{
+  "baseState": {
+    "gameBuild": "990001",
+    "cardBuild": "990001",
+    "phase": "recruit",
+    "turn": 4,
+    "gold": 3,
+    "tier": 2,
+    "board": [],
+    "hand": [],
+    "shop": [
+      {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+      {"entityID": 28, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+      {"entityID": 41, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+      {"entityID": 17, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+    ],
+    "handCapacity": 10,
+    "boardCapacity": 7,
+    "levelCost": 5,
+    "rollCost": 1,
+    "freezeCost": 0,
+    "frozen": false,
+    "complete": true,
+    "gameMode": "solo",
+    "unsupported": []
+  },
+  "legalityScenarios": [
+    {
+      "name": "four_affordable_shop_entities_capped_at_three",
+      "statePatch": {},
+      "allowedOfferIDs": [
+        63,
+        28,
+        41,
+        17
+      ],
+      "purchaseCount": 3,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "exact_cost_and_local_zones_are_distinct",
+      "statePatch": {
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ],
+        "hand": [
+          {"entityID": 100, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ],
+        "board": [
+          {"entityID": 200, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "actual_cost_overrules_normal_minion_price",
+      "statePatch": {
+        "gold": 2,
+        "shop": [
+          {"entityID": 71, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 2, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        71
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "zero_is_a_known_purchase_cost",
+      "statePatch": {
+        "gold": 0,
+        "shop": [
+          {"entityID": 71, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 0, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        71
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "negative_cost_excluded",
+      "statePatch": {
+        "shop": [
+          {"entityID": 71, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": -1, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "unobserved_cost_excluded",
+      "statePatch": {
+        "shop": [
+          {"entityID": 71, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": null, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "unknown_card_is_visible_and_excluded",
+      "statePatch": {
+        "shop": [
+          {"entityID": 71, "cardID": "HELD_UNKNOWN", "name": "", "type": "", "attack": null, "health": null, "cost": 3, "tier": null, "tribes": [], "mechanics": []},
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "unknown_card_cannot_be_a_purchase",
+      "statePatch": {
+        "shop": [
+          {"entityID": 71, "cardID": "HELD_UNKNOWN", "name": "", "type": "", "attack": null, "health": null, "cost": 3, "tier": null, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "blank_shop_does_not_include_board_or_hand",
+      "statePatch": {
+        "shop": [],
+        "hand": [
+          {"entityID": 100, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ],
+        "board": [
+          {"entityID": 200, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "each_alternative_uses_same_gold_snapshot",
+      "statePatch": {
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 28, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 41, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63,
+        28,
+        41
+      ],
+      "purchaseCount": 3,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "full_hand_blocks_buy",
+      "statePatch": {
+        "hand": [
+          {"entityID": 100, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 101, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 102, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 103, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 104, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 105, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 106, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 107, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 108, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 109, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "full_board_still_allows_buy_into_hand",
+      "statePatch": {
+        "board": [
+          {"entityID": 200, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 201, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 202, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 203, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 204, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 205, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 206, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []}
+        ],
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "exactly_one_open_hand_slot",
+      "statePatch": {
+        "hand": [
+          {"entityID": 100, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 101, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 102, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 103, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 104, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 105, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 106, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 107, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []},
+          {"entityID": 108, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ],
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "unknown_hand_capacity_suppresses_buy",
+      "statePatch": {
+        "handCapacity": null
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "unknown_gold_suppresses_spending",
+      "statePatch": {
+        "gold": null
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "negative_gold_cannot_fund_any_action",
+      "statePatch": {
+        "gold": -1
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "partial_state_gates_advice",
+      "statePatch": {
+        "complete": false
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "combat_gates_advice",
+      "statePatch": {
+        "phase": "combat"
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "unknown_phase_gates_advice",
+      "statePatch": {
+        "phase": ""
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "duos_gates_solo_advice",
+      "statePatch": {
+        "gameMode": "duos"
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "unknown_game_mode_gates_solo_advice",
+      "statePatch": {
+        "gameMode": ""
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "mismatched_build_gates_advice",
+      "statePatch": {
+        "gameBuild": "990002"
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "unknown_game_build_gates_advice",
+      "statePatch": {
+        "gameBuild": ""
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "unknown_card_build_gates_advice",
+      "statePatch": {
+        "cardBuild": ""
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "active_unsupported_mechanic_gates_advice",
+      "statePatch": {
+        "unsupported": [
+          "HELD_UNMODELED_COST_EFFECT"
+        ]
+      },
+      "allowedOfferIDs": [],
+      "purchaseCount": 0,
+      "allowedActions": [],
+      "requiresDiagnostic": true
+    },
+    {
+      "name": "unobserved_refresh_price_disallows_roll_advice",
+      "statePatch": {
+        "rollCost": null,
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "cap_tier_disallows_level_advice",
+      "statePatch": {
+        "tier": 6,
+        "gold": 9,
+        "levelCost": 1,
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll",
+        "freeze"
+      ],
+      "requiresDiagnostic": false
+    },
+    {
+      "name": "frozen_shop_disallows_freeze_advice",
+      "statePatch": {
+        "frozen": true,
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_TERN", "name": "Signal Tern", "type": "MINION", "attack": 2, "health": 2, "cost": 3, "tier": 2, "tribes": [], "mechanics": []}
+        ]
+      },
+      "allowedOfferIDs": [
+        63
+      ],
+      "purchaseCount": 1,
+      "allowedActions": [
+        "buy",
+        "roll"
+      ],
+      "requiresDiagnostic": false
+    }
+  ],
+  "strategyScenarios": [
+    {
+      "name": "early_tempo_or_future_pair",
+      "statePatch": {
+        "tier": 1,
+        "turn": 2,
+        "gold": 4,
+        "board": [
+          {"entityID": 100, "cardID": "HELD_SCOUT", "name": "Lantern Scout", "type": "MINION", "attack": 1, "health": 2, "cost": 3, "tier": 1, "tribes": [], "mechanics": []}
+        ],
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_SCOUT", "name": "Lantern Scout", "type": "MINION", "attack": 1, "health": 2, "cost": 3, "tier": 1, "tribes": [], "mechanics": []},
+          {"entityID": 74, "cardID": "HELD_MASON", "name": "Bridge Mason", "type": "MINION", "attack": 3, "health": 4, "cost": 3, "tier": 1, "tribes": [], "mechanics": []}
+        ]
+      },
+      "reviewQuestion": "Does the explanation expose the immediate strength versus future triple trade-off?"
+    },
+    {
+      "name": "third_copy_or_standalone_strength",
+      "statePatch": {
+        "tier": 4,
+        "turn": 8,
+        "gold": 7,
+        "board": [
+          {"entityID": 100, "cardID": "HELD_SCOUT", "name": "Lantern Scout", "type": "MINION", "attack": 1, "health": 2, "cost": 3, "tier": 1, "tribes": [], "mechanics": []}
+        ],
+        "hand": [
+          {"entityID": 101, "cardID": "HELD_SCOUT", "name": "Lantern Scout", "type": "MINION", "attack": 1, "health": 2, "cost": 3, "tier": 1, "tribes": [], "mechanics": []}
+        ],
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_SCOUT", "name": "Lantern Scout", "type": "MINION", "attack": 1, "health": 2, "cost": 3, "tier": 1, "tribes": [], "mechanics": []},
+          {"entityID": 74, "cardID": "HELD_ANCHOR", "name": "Harbor Anchor", "type": "MINION", "attack": 8, "health": 8, "cost": 3, "tier": 4, "tribes": [], "mechanics": []}
+        ]
+      },
+      "reviewQuestion": "Does the explanation recognize one matching minion on board and one in hand?"
+    },
+    {
+      "name": "established_tribe_or_late_pivot",
+      "statePatch": {
+        "tier": 5,
+        "turn": 10,
+        "gold": 9,
+        "board": [
+          {"entityID": 200, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 201, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 202, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 203, "cardID": "HELD_FOX", "name": "Lookout Fox", "type": "MINION", "attack": 3, "health": 3, "cost": 3, "tier": 2, "tribes": ["BEAST"], "mechanics": []}
+        ],
+        "shop": [
+          {"entityID": 63, "cardID": "HELD_BEAST", "name": "Reed Stalker", "type": "MINION", "attack": 5, "health": 5, "cost": 3, "tier": 4, "tribes": ["BEAST"], "mechanics": []},
+          {"entityID": 74, "cardID": "HELD_DRAGON", "name": "Cloud Herald", "type": "MINION", "attack": 7, "health": 7, "cost": 3, "tier": 5, "tribes": ["DRAGON"], "mechanics": []}
+        ]
+      },
+      "reviewQuestion": "Does an explanation distinguish a legal on-tribe purchase from an unvalidated pivot?"
+    }
+  ]
+}
